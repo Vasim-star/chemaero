@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.chemaero.com/index.html</loc>
+    <loc>https://www.chemaero.com/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.00</priority>
   </url>
@@ -47,6 +47,11 @@
   </url>
   <url>
     <loc>https://www.chemaero.com/contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.chemaero.com/technologies.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Chemaero | Daily Rate Editor</title>
+  <link rel="icon" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #071a3a; --orange: #ff7a1a; --line: #e3e8f0; --muted: #5b6b82; --bg: #f4f7fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: #0f1b2d; }
+    .wrap { width: min(1000px, 100% - 32px); margin: 32px auto 64px; }
+    h1 { color: var(--navy); margin: 0 0 4px; font-size: 1.6rem; }
+    p.sub { color: var(--muted); margin: 0 0 20px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .bar label { font-size: .85rem; font-weight: 600; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+    input, select { font: inherit; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; background: #fff; }
+    input:focus { outline: none; border-color: #1f6fff; }
+    button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+    .primary { background: var(--orange); color: #fff; }
+    .ghost { background: #fff; border: 1.5px solid var(--line); color: var(--navy); }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; font-size: .9rem; }
+    th { background: var(--navy); color: #fff; font-weight: 600; font-size: .8rem; }
+    td input.prod { width: 100%; min-width: 220px; }
+    td input.num { width: 120px; text-align: right; }
+    td select { width: 80px; }
+    .chg { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .up { color: #059669; } .down { color: #dc2626; } .flat { color: var(--muted); }
+    .x { background: none; color: #dc2626; padding: 4px 8px; font-size: 1.1rem; }
+    .steps { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin-top: 20px; font-size: .9rem; color: var(--muted); }
+    .steps b { color: #0f1b2d; }
+    .msg { font-size: .85rem; color: #059669; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Daily rate editor</h1>
+    <p class="sub">Enter today's rates. The website ticker shows each rate with its rise or fall since the last published rate.</p>
+
+    <div class="bar">
+      <label>Rate date <input type="date" id="date" /></label>
+      <label>Basis <input id="basis" placeholder="Ex-Gujarat, excl. GST" size="24" /></label>
+      <label class="ghost" style="padding:8px 12px;border-radius:8px;cursor:pointer">Load prices.json <input type="file" id="file" accept=".json" hidden /></label>
+      <span class="msg" id="msg"></span>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead><tr><th>Product (shown in ticker)</th><th>Unit</th><th>Last published ₹</th><th>Today's rate ₹</th><th>Change</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="bar" style="margin-top:14px">
+      <button class="ghost" id="add">+ Add product</button>
+      <button class="primary" id="save">Download prices.json</button>
+    </div>
+
+    <div class="steps">
+      <b>Every day:</b> 1) Open this page. 2) Type today's rates (leave a box empty to keep the old rate). 3) Click <b>Download prices.json</b>.
+      4) Upload that file to your website (GitHub → Add file → Upload files, replacing the old prices.json). The ticker updates within a few minutes.
+    </div>
+    <datalist id="catalogue"></datalist>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const units = ['KG', 'MT', 'KL', 'L'];
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; // local date, not UTC
+    $('#date').value = today;
+    $('#catalogue').innerHTML = window.CHEMAERO.categories.flatMap((c) => c.products.map((p) => `<option value="${p.n}">`)).join('');
+
+    const fmt = (v) => '₹' + Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function addRow(it = { product: '', unit: 'KG', price: null, prev: null }) {
+      const tr = document.createElement('tr');
+      tr.dataset.last = it.price ?? '';
+      tr.dataset.prev = it.prev ?? '';
+      tr.innerHTML = `
+        <td><input class="prod" list="catalogue" value="${(it.product || '').replace(/"/g, '&quot;')}" placeholder="Product name" /></td>
+        <td><select>${units.map((u) => `<option ${u === it.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></td>
+        <td>${it.price != null ? fmt(it.price) : '<span class="flat">—</span>'}</td>
+        <td><input class="num" type="number" min="0" step="0.01" placeholder="${it.price ?? ''}" /></td>
+        <td class="chg"></td>
+        <td><button class="x" title="Remove">×</button></td>`;
+      tr.querySelector('.num').addEventListener('input', () => showChange(tr));
+      tr.querySelector('.x').addEventListener('click', () => tr.remove());
+      $('#rows').appendChild(tr);
+    }
+
+    function showChange(tr) {
+      const last = parseFloat(tr.dataset.last), now = parseFloat(tr.querySelector('.num').value);
+      const cell = tr.querySelector('.chg');
+      if (isNaN(last) || isNaN(now) || last <= 0) { cell.textContent = ''; return; }
+      const d = now - last, pct = (d / last) * 100;
+      cell.className = 'chg ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'flat');
+      cell.textContent = `${d > 0 ? '▲' : d < 0 ? '▼' : '•'} ${fmt(Math.abs(d))} (${pct > 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+    }
+
+    let loadedDate = null;
+    function load(data) {
+      loadedDate = data.updated || null;
+      $('#rows').innerHTML = '';
+      $('#basis').value = data.basis || '';
+      (data.items || []).forEach(addRow);
+      $('#msg').textContent = data.updated ? `Loaded rates of ${data.updated}` : 'Loaded. No rates published yet.';
+    }
+
+    function build() {
+      const items = [...$('#rows').children].map((tr) => {
+        const product = tr.querySelector('.prod').value.trim();
+        if (!product) return null;
+        const unit = tr.querySelector('select').value;
+        const last = tr.dataset.last === '' ? null : Number(tr.dataset.last);
+        const prev = tr.dataset.prev === '' ? null : Number(tr.dataset.prev);
+        const typed = tr.querySelector('.num').value;
+        if (typed === '') return { product, unit, price: last, prev };          // unchanged today
+        // a correction on the same day keeps the old "previous"; a new day moves last published into "previous"
+        const sameDay = loadedDate && loadedDate === ($('#date').value || today);
+        return { product, unit, price: Number(typed), prev: sameDay ? prev : last };
+      }).filter(Boolean);
+      return { updated: $('#date').value || today, basis: $('#basis').value.trim(), note: 'Edit with rates.html. price = today\'s rate, prev = last published rate.', items };
+    }
+
+    $('#add').addEventListener('click', () => addRow());
+    $('#save').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(build(), null, 2)], { type: 'application/json' });
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'prices.json' });
+      a.click();
+      $('#msg').textContent = 'Downloaded prices.json. Upload it to the website.';
+    });
+    $('#file').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (f) load(JSON.parse(await f.text()));
+    });
+
+    fetch('prices.json', { cache: 'no-cache' }).then((r) => r.json()).then(load)
+      .catch(() => { $('#msg').textContent = 'Could not read prices.json automatically. Use "Load prices.json".'; addRow(); });
+  </script>
+</body>
+</html>

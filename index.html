@@ -1,301 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chemaero Technologies</title>
-    <meta
-      name="description"
-      content="Chemaero Technologies delivers aerospace propulsion, advanced materials, and systems engineering for the next generation of flight." 
-    />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://www.chemaero.com/index.html" />
-    <meta property="og:title" content="Chemaero Technologies" />
-    <meta property="og:description" content="Chemaero Technologies delivers aerospace propulsion, advanced materials, and systems engineering for the next generation of flight." />
-    <meta property="og:url" content="https://www.chemaero.com/index.html" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.chemaero.com/logo.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Chemaero Technologies",
-        "url": "https://www.chemaero.com",
-        "logo": "https://www.chemaero.com/logo.png",
-        "sameAs": [
-          "https://www.linkedin.com/company/chemaero-technologies/?viewAsMember=true",
-          "https://www.instagram.com/chemaero_technologies?igsh=MndobmZmNmhpYzRj"
-        ],
-        "contactPoint": [{
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "email": "chemaerotech@gmail.com",
-          "telephone": "+918780267351"
-        }]
-      }
-    </script>
-  </head>
-  <body>
-    <div class="page-loader" aria-hidden="true">
-      <div class="loader-ring"></div>
-    </div>
-    <div id="particles" aria-hidden="true"></div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemaero | B2B Chemicals & Raw Materials Platform, Gujarat</title>
+  <meta name="description" content="Chemaero is a B2B raw-material trading platform from Gujarat. Buy bulk chemicals, solvents, polymers, agrochemicals, dyes, water-treatment chemicals and bitumen at today's rates, delivered PAN India." />
+  <link rel="canonical" href="https://www.chemaero.com/" />
+  <meta property="og:title" content="Chemaero | B2B Chemicals & Raw Materials Platform" />
+  <meta property="og:description" content="Source chemicals, polymers and industrial raw materials directly from Gujarat's chemical clusters." />
+  <meta property="og:image" content="https://www.chemaero.com/logo.png" />
+  <link rel="icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="trade.css" />
+</head>
+<body>
+  <!-- Rate ticker -->
+  <div class="ticker" aria-label="Products trading today">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
 
-    <header class="site-header" aria-label="Main navigation">
-      <div class="container nav-bar">
-        <a class="brand" href="index.html">
-          <img src="logo.png" alt="Chemaero Technologies logo" loading="lazy" />
-          <span>Chemaero Technologies</span>
-        </a>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="index.html" class="active">Home</a>
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="products.html">Products</a>
-          <a href="research.html">Research</a>
-          <a href="projects.html">Projects</a>
-          <a href="careers.html">Careers</a>
-          <a href="blog.html">Blog</a>
-          <a href="downloads.html">Resources</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <button class="theme-toggle" aria-label="Toggle dark mode">Dark</button>
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Chemaero home">
+        <img src="logo.png" alt="Chemaero Technologies logo" width="44" height="44" />
+        <span><b>CHEMAERO</b><small>B2B Raw Materials</small></span>
+      </a>
+
+      <label class="loc" title="Delivery location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <select id="location" aria-label="Delivery location"></select>
+      </label>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/></svg>
+        <input id="search" type="search" placeholder="Search Methanol, PVC, Caustic Soda, Bitumen..." autocomplete="off" aria-label="Search products" />
+        <ul class="suggest" id="suggest" role="listbox" hidden></ul>
       </div>
-    </header>
 
-    <main id="home">
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">Deep-tech engineering • R&amp;D stage</p>
-            <h1>Engineering Tomorrow&apos;s Aerospace Systems.</h1>
-            <p>Chemaero Technologies combines propulsion science, materials innovation, and systems engineering to enable next-generation aerospace and advanced energy programs.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="about.html">Discover Our Vision</a>
-              <a class="btn btn-secondary" href="contact.html">Contact the Team</a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#categories">Categories</a>
+        <a href="#how">How it works</a>
+        <a href="#network">Gujarat Network</a>
+        <a href="#about">About Us</a>
+        <button class="btn btn-ghost" data-open-quote="seller">Sell on Chemaero</button>
+        <button class="btn btn-primary" data-open-quote="buyer">Get Quote</button>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Sourced from Gujarat · Delivered PAN India</p>
+          <h1>India's chemical sourcing desk, built in Gujarat.</h1>
+          <p class="lead">Bulk chemicals, solvents, polymers, dyes and bitumen at today's rates. We source directly from producers in Dahej, Ankleshwar, Vapi, Vadodara and Kandla and deliver to your plant gate.</p>
+          <div class="chips" id="heroChips"></div>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" data-open-quote="buyer">Request a quote</button>
+            <a class="btn btn-outline btn-lg" href="#categories">Browse 65+ products</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="drum-card">
+            <div class="mol">
+              <svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="3"><polygon points="100,30 160,65 160,135 100,170 40,135 40,65"/><polygon points="100,52 141,76 141,124 100,148 59,124 59,76" opacity=".45"/><line x1="100" y1="30" x2="100" y2="0"/><line x1="160" y1="135" x2="190" y2="152"/><line x1="40" y1="135" x2="10" y2="152"/></g><g fill="currentColor"><circle cx="100" cy="0" r="7"/><circle cx="190" cy="152" r="7"/><circle cx="10" cy="152" r="7"/></g></svg>
+            </div>
+            <div class="rfq">
+              <span class="rfq-tag">Live RFQ</span>
+              <b>Caustic Soda Lye 48%</b>
+              <span>25 MT · Delivery: Surat</span>
+              <div class="rfq-bar"><i></i></div>
+              <small>3 Gujarat suppliers quoting</small>
             </div>
           </div>
-          <aside class="hero-media glass" aria-labelledby="hero-panel-heading">
-            <span class="media-tag">Aerospace Systems</span>
-            <h2 id="hero-panel-heading">Research-led systems with premium execution.</h2>
-            <p>Structured engineering, advanced materials, and propulsion development designed for mission-ready performance.</p>
-            <ul class="feature-list">
-              <li>Advanced materials and composite design</li>
-              <li>Propulsion systems and thermal architectures</li>
-              <li>Digital engineering and predictive validation</li>
-            </ul>
-          </aside>
         </div>
-      </section>
+      </div>
 
-      <section id="about" class="section">
-        <div class="container section-title">
-          <p>About</p>
-          <h2>Future-focused engineering for breakthrough systems.</h2>
-        </div>
-        <div class="container split-grid">
-          <div>
-            <p>Chemaero Technologies is dedicated to innovation across aerospace, space technologies, aircraft propulsion, rocket propulsion, chemical engineering, advanced materials, composite manufacturing, industrial automation, energy systems, and research & development.</p>
-            <p>We build credibility through scientific rigor, sustainable design thinking, and disciplined development while ambitious capabilities remain in active R&amp;D.</p>
-          </div>
-          <div class="glass stats-panel">
-            <div class="stat-item"><span>12+</span><p>Research initiatives</p></div>
-            <div class="stat-item"><span>24/7</span><p>Engineering cadence</p></div>
-            <div class="stat-item"><span>∞</span><p>Long-term ambition</p></div>
-            <div class="stat-item"><span>5</span><p>Global partners</p></div>
-          </div>
-        </div>
-      </section>
+      <div class="wrap tiles">
+        <article class="tile">
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4V7Zm9 2.2L5 6.3v9.4l7 3.1V9.2Zm2 9.6 5-2.2V6.3l-5 2.2v10.3Z"/></svg></div>
+          <div><h3>Procurement</h3><p>Raw materials from verified producers and importers, with COA and tax invoice on every load.</p></div>
+        </article>
+        <article class="tile">
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm2 2v2h14V7H5Zm0 5v5h14v-5H5Zm2 1h4v2H7v-2Z"/></svg></div>
+          <div><h3>Flexible payment</h3><p>Advance, LC or credit terms for established buyers, arranged with our banking partners.</p></div>
+        </article>
+        <article class="tile">
+          <div class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3Zm4 10 4-4 3 3 5-6 1.5 1.3-6.4 7.6-3.1-3.1L8.4 14.4 7 13Z"/></svg></div>
+          <div><h3>Market intelligence</h3><p>Daily rate updates on WhatsApp for the products you buy, so you buy at the right time.</p></div>
+        </article>
+      </div>
+    </section>
 
-      <section id="technologies" class="section alt">
-        <div class="container section-title">
-          <p>Future Technologies</p>
-          <h2>Concepts developed for complex missions.</h2>
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Categories we serve</p>
+          <h2>Raw materials for every process plant</h2>
         </div>
-        <div class="container cards-grid">
-          <article class="glass card">
-            <span class="card-label">Aerospace</span>
-            <h3>Aerospace Systems</h3>
-            <p>High-performance aerospace technologies for future flight systems.</p>
-          </article>
-          <article class="glass card">
-            <span class="card-label">Propulsion</span>
-            <h3>Aircraft Engines</h3>
-            <p>Advanced propulsion concepts designed for next-generation aviation.</p>
-          </article>
-          <article class="glass card">
-            <span class="card-label">Components</span>
-            <h3>Jet Engine Components</h3>
-            <p>Precision engineered components for modern gas turbine systems.</p>
-          </article>
-          <article class="glass card">
-            <span class="card-label">Space</span>
-            <h3>Rocket Propulsion</h3>
-            <p>Innovative propulsion technologies supporting future space missions.</p>
-          </article>
-          <article class="glass card">
-            <span class="card-label">Chemistry</span>
-            <h3>Advanced Chemicals</h3>
-            <p>High-performance specialty chemicals for industrial and aerospace applications.</p>
-          </article>
-          <article class="glass card">
-            <span class="card-label">Materials</span>
-            <h3>Composite Materials</h3>
-            <p>Lightweight structural materials for aerospace and advanced engineering.</p>
-          </article>
-        </div>
-      </section>
+        <div class="cat-tabs" id="catTabs" role="tablist"></div>
+        <div class="cat-panel" id="catPanel"></div>
+      </div>
+    </section>
 
-      <section id="research" class="section">
-        <div class="container section-title">
-          <p>Research &amp; Innovation</p>
-          <h2>Disciplined research across the next wave of engineering.</h2>
-        </div>
-        <div class="container split-grid">
-          <div>
-            <p>Our work spans computational fluid dynamics, gas turbines, aircraft propulsion, rocket engines, advanced materials, composite structures, chemical technologies, AI in engineering, thermal systems, and future manufacturing.</p>
-          </div>
-          <div class="glass timeline">
-            <div class="timeline-card"><span>01</span><p>Computational Fluid Dynamics</p></div>
-            <div class="timeline-card"><span>02</span><p>Gas Turbines</p></div>
-            <div class="timeline-card"><span>03</span><p>Aircraft Propulsion</p></div>
-            <div class="timeline-card"><span>04</span><p>Rocket Engines</p></div>
-            <div class="timeline-card"><span>05</span><p>Advanced Materials</p></div>
-            <div class="timeline-card"><span>06</span><p>Composite Structures</p></div>
-          </div>
-        </div>
-      </section>
+    <!-- Stats -->
+    <section class="stats">
+      <div class="wrap stats-grid">
+        <div><b data-count="65">0</b><span>+ products listed</span></div>
+        <div><b data-count="7">0</b><span>product categories</span></div>
+        <div><b data-count="8">0</b><span>Gujarat chemical clusters</span></div>
+        <div><b data-count="28">0</b><span>states we deliver to</span></div>
+      </div>
+    </section>
 
-      <section class="section alt">
-        <div class="container section-title">
-          <p>Vision</p>
-          <h2>Our vision is to become a globally recognized engineering company delivering breakthrough innovations that redefine aerospace, advanced chemicals, and industrial technologies.</h2>
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">How it works</p>
+          <h2>From enquiry to plant gate in five steps</h2>
         </div>
-      </section>
+        <ol class="steps">
+          <li><span>01</span><h3>Discover</h3><p>Search the catalogue or tell us the grade, quantity and delivery location.</p></li>
+          <li><span>02</span><h3>Connect</h3><p>We collect quotes from several producers and importers in Gujarat.</p></li>
+          <li><span>03</span><h3>Buy</h3><p>You get one landed price with GST and freight included. Confirm with a PO.</p></li>
+          <li><span>04</span><h3>Pay</h3><p>Pay by advance, LC or agreed credit terms, against a proper tax invoice.</p></li>
+          <li><span>05</span><h3>Track</h3><p>Dispatch updates on WhatsApp with LR copy, COA and e-way bill.</p></li>
+        </ol>
+      </div>
+    </section>
 
-      <section id="careers" class="section">
-        <div class="container section-title">
-          <p>Careers</p>
-          <h2>Join the engineers of tomorrow.</h2>
+    <!-- Gujarat network -->
+    <section class="section section-alt" id="network">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Our Gujarat network</p>
+          <h2>Close to the producers, close to the buyers</h2>
+          <p class="sub">Gujarat makes a large share of India's chemicals. We work across its main industrial clusters as both a buying and a supply partner.</p>
         </div>
-        <div class="container split-grid careers">
-          <div>
-            <p>We are always looking for passionate engineers, researchers, scientists, designers, and innovators ready to shape future capability.</p>
-            <a class="btn btn-primary" href="careers.html">View Opportunities</a>
-          </div>
-          <div class="mini-card glass">
-            <p>Current status</p>
-            <span>No public openings at this time, but we welcome conversations with extraordinary talent.</span>
-          </div>
-        </div>
-      </section>
+        <div class="cluster-grid" id="clusters"></div>
+      </div>
+    </section>
 
-      <section id="contact" class="section alt">
-        <div class="container section-title">
-          <p>Contact</p>
-          <h2>Let&apos;s discuss what comes next.</h2>
-        </div>
-        <div class="container contact glass">
-          <div>
-            <p><strong>Location:</strong> Advanced engineering collaborations worldwide</p>
-            <p><strong>Email:</strong> <a data-config="email">chemaerotech@gmail.com</a></p>
-            <p><strong>Phone:</strong> <a data-config="phone">+91 87802 67351</a></p>
-            <p><strong>LinkedIn:</strong> <a data-config="linkedIn" target="_blank" rel="noreferrer noopener">Chemaero Technologies</a></p>
-          </div>
-          <form class="contact-form" aria-label="Contact form" novalidate>
-            <label class="visually-hidden" for="contactName">Name</label>
-            <input id="contactName" name="contactName" type="text" placeholder="Name" required />
-            <label class="visually-hidden" for="contactEmail">Email</label>
-            <input id="contactEmail" name="contactEmail" type="email" placeholder="Email" required />
-            <label class="visually-hidden" for="contactCompany">Company</label>
-            <input id="contactCompany" name="contactCompany" type="text" placeholder="Company" />
-            <label class="visually-hidden" for="contactSubject">Subject</label>
-            <input id="contactSubject" name="contactSubject" type="text" placeholder="Subject" />
-            <label class="visually-hidden" for="contactMessage">Message</label>
-            <textarea id="contactMessage" name="contactMessage" placeholder="Message" rows="6" required></textarea>
-            <button class="btn btn-primary" type="submit">Send Inquiry</button>
-            <p class="form-note">We do not share your details and respond within 1-2 business days.</p>
-          </form>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
+    <!-- Why us -->
+    <section class="section" id="about">
+      <div class="wrap why">
         <div>
-          <a class="brand footer-brand" href="index.html">
-            <img src="logo.png" alt="Chemaero Technologies logo" loading="lazy" />
-            <span>Chemaero Technologies</span>
-          </a>
-          <p>Advanced aerospace, propulsion, and systems engineering designed for the future of flight.</p>
-        </div>
-        <div class="footer-links">
-          <a href="about.html">About</a>
-          <a href="services.html">Services</a>
-          <a href="projects.html">Projects</a>
-          <a href="contact.html">Contact</a>
-          <a data-config="linkedIn" target="_blank" rel="noreferrer noopener">LinkedIn</a>
-          <a data-config="instagram" target="_blank" rel="noreferrer noopener">Instagram</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 Chemaero Technologies. All rights reserved.</p>
-      </div>
-    </footer>
-
-    <div class="chat-widget" aria-live="polite" aria-label="AI Assistant">
-      <button class="chat-toggle" aria-expanded="false" aria-label="Open AI Assistant">
-        <span>AI Assistant</span>
-      </button>
-      <section class="chat-panel" hidden>
-        <div class="chat-header">
-          <div>
-            <p class="chat-title">CHEMAERO Assistant</p>
-            <p class="chat-subtitle">Ask about services, products, research, careers, or contact details.</p>
+          <p class="eyebrow">What sets us apart</p>
+          <h2>One accountable partner instead of ten brokers</h2>
+          <p class="sub">Chemaero Technologies is a Gujarat-based trading company that combines engineering knowledge with day-to-day market access. We handle the price, quality and paperwork, so your purchase team only needs one phone call.</p>
+          <ul class="checks">
+            <li>Quotes from several sources on every enquiry</li>
+            <li>COA, MSDS and tax invoice with every dispatch</li>
+            <li>Tanker, drum, bag and jumbo-bag logistics handled</li>
+            <li>Dedicated account manager on WhatsApp</li>
+          </ul>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-open-quote="buyer">Talk to a sourcing expert</button>
           </div>
-          <button class="chat-close" aria-label="Close chat window">×</button>
         </div>
-        <div class="chat-body" role="log" aria-live="polite"></div>
-        <div class="chat-suggestions" aria-label="Suggested prompts">
-          <button type="button" data-prompt="Tell me about Chemaero services">Tell me about services</button>
-          <button type="button" data-prompt="How can I contact your team?">Contact details</button>
-          <button type="button" data-prompt="What research areas do you cover?">Research focus</button>
-        </div>
-        <form class="chat-form" novalidate>
-          <label class="visually-hidden" for="chatInput">Message</label>
-          <input id="chatInput" name="chatInput" type="text" placeholder="Ask the assistant or say 'talk to an engineer'" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
-        <div class="chat-actions">
-          <a class="btn btn-secondary" data-config="whatsapp" target="_blank" rel="noreferrer noopener">Talk to an Engineer</a>
-          <button class="btn btn-tertiary" type="button" data-whatsapp="true">Escalate to WhatsApp</button>
-        </div>
-      </section>
-    </div>
+        <div class="industries" id="industries"></div>
+      </div>
+    </section>
 
-    <script src="config.js"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    <script>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, 'clarity', 'script', 'CLARITY_PROJECT_ID');
-    </script>
-    <script src="script.js"></script>
-  </body>
+    <!-- Explore all -->
+    <section class="section section-alt" id="explore">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Explore raw materials</p>
+          <h2>Chemicals, polymers, agro inputs and fuels</h2>
+        </div>
+        <div class="explore" id="exploreCols"></div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="band">
+      <div class="wrap band-row">
+        <div>
+          <h2>Are you a manufacturer or importer?</h2>
+          <p>List your products on Chemaero and reach buyers across India.</p>
+        </div>
+        <div class="band-btns">
+          <button class="btn btn-light" data-open-quote="seller">Become a supplier</button>
+          <a class="btn btn-outline-light" data-wa href="#">WhatsApp us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><img src="logo.png" alt="" width="44" height="44" /><span><b>CHEMAERO</b><small>B2B Raw Materials</small></span></a>
+        <p>Chemicals and industrial raw materials sourced from Gujarat and delivered across India.</p>
+        <p class="foot-contact">
+          <a data-mail href="#"></a><br />
+          <a data-tel href="#"></a>
+        </p>
+      </div>
+      <div><h4>Company</h4><a href="#about">About Us</a><a href="#network">Gujarat Network</a><a href="#how">How it works</a><a href="technologies.html">Chemaero Technologies</a></div>
+      <div><h4>Solutions</h4><a href="#categories">Procurement</a><button data-open-quote="buyer">Request a quote</button><button data-open-quote="seller">Become a supplier</button></div>
+      <div><h4>Categories</h4><div id="footCats"></div></div>
+      <div><h4>Office</h4><p>Gujarat, India</p><a data-li href="#" target="_blank" rel="noopener">LinkedIn</a><a data-ig href="#" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© <span id="year"></span> Chemaero Technologies. All rights reserved.</span>
+      <span>Rates shown on request only. Product availability is subject to stock.</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" data-wa href="#" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+
+  <!-- Quote / supplier modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-x" id="modalClose" aria-label="Close">×</button>
+      <h3 id="modalTitle">Request a quote</h3>
+      <p class="modal-sub" id="modalSub">Tell us what you need. We reply with today's landed price, usually within a few hours.</p>
+      <form id="quoteForm">
+        <input type="hidden" name="mode" />
+        <div class="f-row">
+          <label>Product<input name="product" list="productList" required placeholder="e.g. Methanol" /></label>
+          <label>Quantity<input name="qty" required placeholder="e.g. 20 MT / month" /></label>
+        </div>
+        <div class="f-row">
+          <label>Your name<input name="name" required /></label>
+          <label>Company<input name="company" required /></label>
+        </div>
+        <div class="f-row">
+          <label>Phone / WhatsApp<input name="phone" type="tel" required /></label>
+          <label>City<input name="city" id="cityField" /></label>
+        </div>
+        <label>Notes (grade, packing, delivery date)<textarea name="notes" rows="3"></textarea></label>
+        <div class="f-actions">
+          <button class="btn btn-primary" type="submit" data-via="wa">Send on WhatsApp</button>
+          <button class="btn btn-outline" type="submit" data-via="mail">Send by email</button>
+        </div>
+      </form>
+      <datalist id="productList"></datalist>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="trade.js"></script>
+</body>
 </html>

@@ -2,6 +2,7 @@ const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 const themeToggle = document.querySelector('.theme-toggle');
 const pageLoader = document.querySelector('.page-loader');
+const visitorCounterValue = document.querySelector('.visitor-counter-value');
 const chatToggle = document.querySelectorAll('.chat-toggle');
 const chatPanels = document.querySelectorAll('.chat-panel');
 const chatCloseButtons = document.querySelectorAll('.chat-close');
@@ -30,6 +31,24 @@ document.documentElement.setAttribute('data-theme', 'dark');
 if (themeToggle) {
   themeToggle.style.display = 'none';
 }
+
+const formatCompactNumber = (value) => new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumFractionDigits: 1
+}).format(value);
+
+const updateVisitorCounter = () => {
+  if (!visitorCounterValue) return;
+
+  const visitorKey = 'chemaero-visitor-count';
+  const currentCount = Number(localStorage.getItem(visitorKey) || '1284');
+  const nextCount = Number.isFinite(currentCount) ? currentCount + 1 : 1285;
+
+  localStorage.setItem(visitorKey, String(nextCount));
+  visitorCounterValue.textContent = formatCompactNumber(nextCount);
+};
+
+updateVisitorCounter();
 
 if (navToggle && navLinks) {
   navToggle.addEventListener('click', () => {

@@ -1,0 +1,19 @@
+{
+  "updated": null,
+  "basis": "Ex-Gujarat, excl. GST",
+  "note": "Edit with rates.html. price = today's rate, prev = last published rate. null = show 'Get today's rate'.",
+  "items": [
+    { "product": "Methanol", "unit": "KG", "price": null, "prev": null },
+    { "product": "PVC Resin (Suspension)", "unit": "KG", "price": null, "prev": null },
+    { "product": "Caustic Soda Lye (48-50%)", "unit": "MT", "price": null, "prev": null },
+    { "product": "Toluene", "unit": "KG", "price": null, "prev": null },
+    { "product": "Bitumen VG-30", "unit": "MT", "price": null, "prev": null },
+    { "product": "HDPE Granules", "unit": "KG", "price": null, "prev": null },
+    { "product": "Soda Ash (Light / Dense)", "unit": "MT", "price": null, "prev": null },
+    { "product": "Acetone", "unit": "KG", "price": null, "prev": null },
+    { "product": "Polypropylene (PP) Homopolymer", "unit": "KG", "price": null, "prev": null },
+    { "product": "Sulphuric Acid (98%)", "unit": "MT", "price": null, "prev": null },
+    { "product": "Petroleum Coke", "unit": "MT", "price": null, "prev": null },
+    { "product": "Titanium Dioxide", "unit": "KG", "price": null, "prev": null }
+  ]
+}
