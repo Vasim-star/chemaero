@@ -1,10 +1,25 @@
 (() => {
-  const D = window.CHEMAERO;
+  const BASE = window.CHEMAERO;
+  const VERT = window.CHEMAERO_VERTICALS || {};
+  const PAGE = document.body.dataset.vertical || 'chemicals';
+  const V = VERT[PAGE] || {};
+  const D = { ...BASE, categories: V.categories || BASE.categories, clusters: V.hubs || BASE.clusters };
+  const L = V.labels || { g: 'Grade', p: 'Packing', b: 'Used in' };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const all = D.categories.flatMap((c) => c.products.map((p) => ({ ...p, cat: c })));
+  // every product on every category page, for site-wide search
+  const pageCats = (key) => (VERT[key] && VERT[key].categories) || (key === 'chemicals' ? BASE.categories : []);
+  const everything = Object.keys(VERT).length
+    ? Object.keys(VERT).flatMap((key) => pageCats(key).flatMap((c) => c.products.map((p) => ({ ...p, cat: c, page: key, file: VERT[key].file, pageShort: VERT[key].short }))))
+    : all.map((p) => ({ ...p, page: PAGE }));
+  const tagOf = (p) => (p.cas ? `CAS ${p.cas}` : p.t || '');
+  // photo = Unsplash photo id, or your own file path such as 'images/cement.jpg'
+  const imgUrl = (img, w, h) => (!img ? '' : /[/.]/.test(img) ? img
+    : `https://images.unsplash.com/photo-${img}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=70`);
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Location (remembered per visitor) ---------- */
   const locSel = $('#location');
@@ -13,7 +28,11 @@
   locSel.addEventListener('change', () => { try { localStorage.setItem('chemaero-loc', locSel.value); } catch (e) {} });
 
   /* ---------- Price ticker (rates live in prices.json) ---------- */
-  const tickItems = ['Methanol', 'PVC Resin (Suspension)', 'Caustic Soda Lye (48-50%)', 'Toluene', 'Bitumen VG-30', 'HDPE Granules', 'Soda Ash (Light / Dense)', 'Acetone', 'Polypropylene (PP) Homopolymer', 'Sulphuric Acid (98%)', 'Petroleum Coke', 'Titanium Dioxide'];
+  const tickItems = V.ticker || ['Methanol', 'PVC Resin (Suspension)', 'Caustic Soda Lye (48-50%)', 'Toluene', 'Bitumen VG-30', 'HDPE Granules', 'Soda Ash (Light / Dense)', 'Acetone', 'Polypropylene (PP) Homopolymer', 'Sulphuric Acid (98%)', 'Petroleum Coke', 'Titanium Dioxide'];
+  const unitOf = (n) => (all.find((x) => x.n === n) || {}).u || 'MT';
+  // a priced item belongs on this page's ticker if it is one of this page's products
+  // (the home page also shows priced items that are not in any catalogue)
+  const belongsHere = (n) => all.some((x) => x.n === n) || (PAGE === 'chemicals' && !everything.some((x) => x.n === n));
   const inr = (v) => '₹' + Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const trendIcon = (dir) => dir === 'up'
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>'
@@ -34,9 +53,10 @@
     return `<span class="tk" data-quote="${esc(it.product)}">${name}<span class="tk-price">${inr(it.price)}/${esc(it.unit)}</span>${chg}</span>`;
   }
   function renderTicker(prices) {
-    const items = prices && prices.items && prices.items.length
-      ? prices.items
-      : tickItems.map((n) => ({ product: n, unit: (all.find((x) => x.n === n) || {}).u || 'MT', price: null, prev: null }));
+    const priced = (prices && prices.items) || [];
+    const byName = Object.fromEntries(priced.map((i) => [i.product, i]));
+    const items = tickItems.map((n) => byName[n] || { product: n, unit: unitOf(n), price: null, prev: null })
+      .concat(priced.filter((i) => i.price != null && !tickItems.includes(i.product) && belongsHere(i.product)));
     let html = items.map(tickHTML).join('');
     if (prices && prices.updated && items.some((i) => i.price != null)) {
       const d = new Date(prices.updated + 'T00:00:00');
@@ -51,14 +71,16 @@
     .catch(() => {});
 
   /* ---------- Hero chips ---------- */
-  $('#heroChips').innerHTML = ['Methanol', 'PVC Resin (Suspension)', 'Caustic Soda Flakes', 'Bitumen VG-30', 'Toluene', 'Soda Ash (Light / Dense)']
+  $('#heroChips').innerHTML = (V.chips || ['Methanol', 'PVC Resin (Suspension)', 'Caustic Soda Flakes', 'Bitumen VG-30', 'Toluene', 'Soda Ash (Light / Dense)'])
     .map((n) => `<button data-goto="${esc(n)}">${esc(n.replace(/ \(.*\)/, ''))}</button>`).join('');
 
   /* ---------- Category tabs + product grid ---------- */
   const tabs = $('#catTabs');
   const panel = $('#catPanel');
   tabs.innerHTML = D.categories.map((c, i) =>
-    `<button role="tab" aria-selected="${i === 0}" data-cat="${c.id}"><i style="background:${c.color}"></i>${esc(c.short)}</button>`).join('');
+    `<button role="tab" aria-selected="${i === 0}" data-cat="${c.id}">${c.img
+      ? `<img src="${esc(imgUrl(c.img, 80, 80))}" alt="" />`
+      : `<i style="background:${c.color}"></i>`}${esc(c.short)}</button>`).join('');
 
   function renderCat(id) {
     const c = D.categories.find((x) => x.id === id) || D.categories[0];
@@ -70,11 +92,11 @@
       </div>
       <div class="prod-grid">${c.products.map((p) => `
         <article class="prod" data-name="${esc(p.n)}" style="border-top:3px solid ${c.color}">
-          <div class="prod-top"><h4>${esc(p.n)}</h4><span class="cas">CAS ${esc(p.cas)}</span></div>
+          <div class="prod-top"><h4>${esc(p.n)}</h4>${tagOf(p) ? `<span class="cas">${esc(tagOf(p))}</span>` : ''}</div>
           <dl>
-            <dt>Grade</dt><dd>${esc(p.g)}</dd>
-            <dt>Packing</dt><dd>${esc(p.p)}</dd>
-            <dt>Used in</dt><dd>${esc(p.b)}</dd>
+            <dt>${esc(L.g)}</dt><dd>${esc(p.g)}</dd>
+            <dt>${esc(L.p)}</dt><dd>${esc(p.p)}</dd>
+            <dt>${esc(L.b)}</dt><dd>${esc(p.b)}</dd>
           </dl>
           <div class="prod-foot"><span>Price: <b>on request / ${esc(p.u)}</b></span><button class="btn btn-primary" data-quote="${esc(p.n)}">Get Quote</button></div>
         </article>`).join('')}
@@ -101,10 +123,15 @@
   function showSuggest() {
     const q = input.value.trim().toLowerCase();
     if (!q) { sug.hidden = true; return; }
-    const hits = all.filter((p) => (p.n + ' ' + p.cas + ' ' + p.b + ' ' + p.cat.name).toLowerCase().includes(q)).slice(0, 8);
+    const hits = everything
+      .filter((p) => (p.n + ' ' + tagOf(p) + ' ' + p.b + ' ' + p.cat.name + ' ' + (p.pageShort || '')).toLowerCase().includes(q))
+      .sort((a, b) => (a.page === PAGE ? 0 : 1) - (b.page === PAGE ? 0 : 1))
+      .slice(0, 10);
     active = -1;
     sug.innerHTML = hits.length
-      ? hits.map((p) => `<li role="option" data-goto="${esc(p.n)}">${esc(p.n)}<small>${esc(p.cat.short)}</small></li>`).join('')
+      ? hits.map((p) => p.page === PAGE
+        ? `<li role="option" data-goto="${esc(p.n)}">${esc(p.n)}<small>${esc(p.cat.short)}</small></li>`
+        : `<li role="option" data-href="${esc(p.file)}?p=${encodeURIComponent(p.n)}">${esc(p.n)}<small>${esc(p.pageShort)} › ${esc(p.cat.short)}</small></li>`).join('')
       : `<li data-quote="${esc(input.value.trim())}">Not listed? Request "${esc(input.value.trim())}"<small>We will source it</small></li>`;
     sug.hidden = false;
   }
@@ -128,7 +155,7 @@
   $('#clusters').innerHTML = D.clusters.map((c) =>
     `<article class="cluster"><h3>${esc(c.name)}</h3><p>${esc(c.type)}</p><small>${esc(c.buys)}</small></article>`).join('');
 
-  const inds = [
+  const inds = V.buyers || [
     ['Textiles', 'Dyeing & processing', 'TX', '#1f6fff'], ['Pharma', 'APIs & formulations', 'PH', '#7b5cff'],
     ['Paints & Inks', 'Coatings, adhesives', 'PI', '#e8505b'], ['Plastics', 'Pipes, film, moulding', 'PL', '#00b3a4'],
     ['Agro', 'Fertilizer & crop care', 'AG', '#2fa84f'], ['Infra', 'Roads & construction', 'IN', '#f28c28'],
@@ -144,13 +171,14 @@
       <button class="all" data-cat-open="${c.id}">View all ${c.products.length} →</button>
     </div>`).join('');
 
-  $('#footCats').innerHTML = D.categories.map((c) => `<button data-cat-open="${c.id}">${esc(c.short)}</button>`).join('');
+  const footCats = $('#footCats');
+  if (footCats) footCats.innerHTML = D.categories.map((c) => `<button data-cat-open="${c.id}">${esc(c.short)}</button>`).join('');
   $('#productList').innerHTML = all.map((p) => `<option value="${esc(p.n)}">`).join('');
 
   /* ---------- Contact links ---------- */
   const k = D.contact;
   const waLink = (text) => `https://wa.me/${k.whatsapp}?text=${encodeURIComponent(text)}`;
-  $$('[data-wa]').forEach((a) => { a.href = waLink('Hello Chemaero, I want to enquire about chemicals.'); a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-wa]').forEach((a) => { a.href = waLink(V.waText || 'Hello Chemaero, I want to enquire about chemicals.'); a.target = '_blank'; a.rel = 'noopener'; });
   $$('[data-mail]').forEach((a) => { a.href = `mailto:${k.email}`; a.textContent = k.email; });
   $$('[data-tel]').forEach((a) => { a.href = `tel:${k.phone.replace(/\s/g, '')}`; a.textContent = k.phone; });
   $$('[data-li]').forEach((a) => { a.href = k.linkedIn; });
@@ -213,6 +241,8 @@
     if (q) { openModal('buyer', q.dataset.quote); sug.hidden = true; return; }
     const o = e.target.closest('[data-open-quote]');
     if (o) { openModal(o.dataset.openQuote); nav.classList.remove('open'); return; }
+    const h = e.target.closest('[data-href]');
+    if (h) { location.href = h.dataset.href; return; }
     const g = e.target.closest('[data-goto]');
     if (g) { gotoProduct(g.dataset.goto); sug.hidden = true; input.value = ''; return; }
     const c = e.target.closest('[data-cat-open]');
@@ -236,4 +266,36 @@
     step(); io.unobserve(el);
   }), { threshold: .5 });
   $$('[data-count]').forEach((el) => io.observe(el));
+
+  /* ---------- Arrived from search on another page (?p=Product) ---------- */
+  const qs = new URLSearchParams(location.search);
+  const wanted = qs.get('p');
+  if (wanted) setTimeout(() => gotoProduct(wanted), 250);
+  // ?c=categoryId opens that tab (used by the photo tiles on the home page)
+  const wantedCat = qs.get('c');
+  if (!wanted && wantedCat && D.categories.some((c) => c.id === wantedCat)) {
+    renderCat(wantedCat);
+    setTimeout(() => $('#categories').scrollIntoView(), 50);
+  }
+
+  /* ---------- Home hero: rotate category photos + search hint, like OfBusiness ---------- */
+  const layers = $$('.hero-img');
+  const slides = PAGE === 'chemicals'
+    ? Object.values(VERT).filter((v) => v.img).map((v) => ({ img: imgUrl(v.img, 1600), name: v.short }))
+    : [];
+  if (slides.length > 1 && layers.length === 2 && !reduceMotion) {
+    slides.slice(1).forEach((s) => { const im = new Image(); im.src = s.img; });
+    let idx = 0;
+    let front = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      idx = (idx + 1) % slides.length;
+      const back = 1 - front;
+      layers[back].style.backgroundImage = `url('${slides[idx].img}')`;
+      layers[back].classList.add('is-on');
+      layers[front].classList.remove('is-on');
+      front = back;
+      if (document.activeElement !== input && !input.value) input.placeholder = `Search ${slides[idx].name.toLowerCase()} products...`;
+    }, 5000);
+  }
 })();

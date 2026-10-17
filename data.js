@@ -15,6 +15,7 @@ window.CHEMAERO = {
   },
 
   locations: [
+    'Thiruvananthapuram', 'Kollam', 'Kochi (Ernakulam)', 'Thrissur', 'Kozhikode', 'Other Kerala',
     'Ahmedabad', 'Vadodara', 'Surat', 'Bharuch', 'Ankleshwar', 'Dahej', 'Vapi', 'Valsad', 'Rajkot',
     'Morbi', 'Jamnagar', 'Bhavnagar', 'Kutch (Kandla / Mundra)', 'Gandhinagar', 'Mehsana',
     'Mumbai', 'Pune', 'Delhi NCR', 'Hyderabad', 'Chennai', 'Kolkata', 'Other (PAN India)'
@@ -22,7 +23,7 @@ window.CHEMAERO = {
 
   categories: [
     {
-      id: 'bulk', name: 'Bulk & Basic Chemicals', short: 'Bulk Chemicals', color: '#1f7aff',
+      id: 'bulk', img: '1780882899461-0b158f457b44', name: 'Bulk & Basic Chemicals', short: 'Bulk Chemicals', color: '#1f7aff',
       blurb: 'Acids, alkalis and chlor-alkali products in tanker and bag loads.',
       products: [
         { n: 'Caustic Soda Lye (48-50%)', cas: '1310-73-2', g: 'Membrane grade', p: 'Road tanker', u: 'MT', s: 'GACL Vadodara/Dahej, Epigral (ex-Meghmani Finechem) Dahej', b: 'Textile, Soap & Detergent, Alumina, Pulp & Paper' },
@@ -39,7 +40,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'solvents', name: 'Solvents & Petrochemicals', short: 'Solvents', color: '#00b3a4',
+      id: 'solvents', img: '1790655570706-fd0b13a315f1', name: 'Solvents & Petrochemicals', short: 'Solvents', color: '#00b3a4',
       blurb: 'Refinery and imported solvents delivered in drums, ISO tanks and road tankers.',
       products: [
         { n: 'Methanol', cas: '67-56-1', g: 'AA grade 99.85%', p: 'Tanker, 160 kg drum', u: 'MT', s: 'GNFC Bharuch, Kandla imports', b: 'Formaldehyde, Pharma, Biodiesel' },
@@ -57,7 +58,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'polymers', name: 'Polymers & Plastics', short: 'Polymers', color: '#7b5cff',
+      id: 'polymers', img: '1751629663077-67876b0fb818', name: 'Polymers & Plastics', short: 'Polymers', color: '#7b5cff',
       blurb: 'Prime polymer grades from domestic producers and importers for pipes, film and moulding.',
       products: [
         { n: 'PVC Resin (Suspension)', cas: '9002-86-2', g: 'K-67, K-57', p: '25 kg bag', u: 'MT', s: 'Reliance Hazira/Dahej, imports', b: 'Pipes & fittings, Profiles, Cables' },
@@ -74,7 +75,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'agro', name: 'Agrochemicals & Fertilizer Inputs', short: 'Agrochemicals', color: '#2fa84f',
+      id: 'agro', img: '1656407410275-e63e689bcd90', name: 'Agrochemicals & Fertilizer Inputs', short: 'Agrochemicals', color: '#2fa84f',
       blurb: 'Fertilizer chemicals and crop-protection technicals for formulators.',
       products: [
         { n: 'Urea (Technical Grade)', cas: '57-13-6', g: 'Technical 46% N', p: '50 kg bag', u: 'MT', s: 'GSFC, GNFC, KRIBHCO Hazira', b: 'Resins (UF), Adblue, Industrial' },
@@ -89,7 +90,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'dyes', name: 'Dyes, Pigments & Intermediates', short: 'Dyes & Pigments', color: '#e8505b',
+      id: 'dyes', img: '1770999131111-590d9eaadcdb', name: 'Dyes, Pigments & Intermediates', short: 'Dyes & Pigments', color: '#e8505b',
       blurb: 'Straight from the Ahmedabad-Vapi-Ankleshwar dye belt, the largest in India.',
       products: [
         { n: 'Reactive Dyes', cas: 'Various', g: 'HE, ME, Vinyl sulphone types', p: '25 kg drum / bag', u: 'Kg', s: 'Ahmedabad (Vatva, Naroda), Vapi', b: 'Cotton textile processing' },
@@ -104,7 +105,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'water', name: 'Water Treatment Chemicals', short: 'Water Treatment', color: '#0aa2e8',
+      id: 'water', img: '1533163238111-4a7ced54f2e4', name: 'Water Treatment Chemicals', short: 'Water Treatment', color: '#0aa2e8',
       blurb: 'Coagulants and disinfectants for municipal, ETP and industrial water.',
       products: [
         { n: 'Poly Aluminium Chloride (PAC)', cas: '1327-41-9', g: 'Liquid 10-18%, Powder 30%', p: '25 kg bag, tanker', u: 'MT', s: 'GACL, Gujarat PAC units', b: 'Municipal water, ETPs, Paper' },
@@ -116,7 +117,7 @@ window.CHEMAERO = {
       ]
     },
     {
-      id: 'petro', name: 'Bitumen, Lubricants & Fuels', short: 'Bitumen & Fuels', color: '#f28c28',
+      id: 'petro', img: '1786532852011-443cba5dc9fe', name: 'Bitumen, Lubricants & Fuels', short: 'Bitumen & Fuels', color: '#f28c28',
       blurb: 'Road bitumen, base oils, waxes and industrial fuels from Gujarat refineries and ports.',
       products: [
         { n: 'Bitumen VG-30', cas: '8052-42-4', g: 'IS 73 VG-30', p: 'Bulk tanker, 150 kg drum', u: 'MT', s: 'IOCL Koyali, Mundra / Kandla imports', b: 'Road contractors, NHAI projects' },

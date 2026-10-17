@@ -68,13 +68,16 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="verticals.js"></script>
   <script>
     const $ = (s) => document.querySelector(s);
     const units = ['KG', 'MT', 'KL', 'L'];
     const now = new Date();
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; // local date, not UTC
     $('#date').value = today;
-    $('#catalogue').innerHTML = window.CHEMAERO.categories.flatMap((c) => c.products.map((p) => `<option value="${p.n}">`)).join('');
+    const verticalCats = Object.values(window.CHEMAERO_VERTICALS || {}).flatMap((v) => v.categories || []);
+    $('#catalogue').innerHTML = window.CHEMAERO.categories.concat(verticalCats)
+      .flatMap((c) => c.products.map((p) => `<option value="${p.n.replace(/"/g, '&quot;')}">`)).join('');
 
     const fmt = (v) => '₹' + Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
