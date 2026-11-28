@@ -8,8 +8,8 @@ window.CHEMAERO = {
   contact: {
     company: 'Chemaero Technologies',
     email: 'chemaerotech@gmail.com',
-    phone: '+91 87802 67351',
-    whatsapp: '918780267351',
+    phone: '+91 94007 37424',
+    whatsapp: '919400737424',
     linkedIn: 'https://www.linkedin.com/company/chemaero-technologies/',
     instagram: 'https://www.instagram.com/chemaero_technologies'
   },

@@ -11,8 +11,8 @@ window.CHEMAERO_CONFIG = {
     linkedIn: 'https://www.linkedin.com/company/chemaero-technologies/?viewAsMember=true',
     instagram: 'https://www.instagram.com/chemaero_technologies?igsh=MndobmZmNmhpYzRj',
     email: 'chemaerotech@gmail.com',
-    phone: '918780267351',
-    whatsapp: '918780267351'
+    phone: '919400737424',
+    whatsapp: '919400737424'
   },
   analytics: {
     gtagId: 'G-XXXXXXXXXX',
